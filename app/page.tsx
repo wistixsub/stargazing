@@ -28,16 +28,16 @@ const GEAR_CARDS = [
 // 今シーズンの見頃（季節が変わったら差し替える。空にすればセクションごと非表示）
 const SEASONAL_ITEMS = [
   {
-    date: "8/12〜13 極大",
-    title: "ペルセウス座流星群2026",
-    desc: "新月と重なる当たり年。月明かりゼロの空で1時間に最大50個超。見方・撮り方を解説。",
-    href: "/guide/perseids-2026",
+    date: "1/4 未明が見頃",
+    title: "しぶんぎ座流星群2027",
+    desc: "月明かりなしの好条件で迎える新年最初の流星群。1時間に15〜20個の予想。見方・防寒・撮り方を解説。",
+    href: "/guide/quadrantids-2027",
   },
   {
-    date: "8/19 伝統的七夕",
-    title: "七夕に天の川は見える？",
-    desc: "新暦7/7は梅雨のさなか。本当の見頃は旧暦の七夕。織姫・彦星の見つけ方も。",
-    href: "/guide/tanabata-milkyway",
+    date: "2027年 年間予定",
+    title: "天体イベントカレンダー2027",
+    desc: "流星群の当たり外れ・火星の衝・年間最大の満月。1年分の見どころを日付つきで総まとめ。",
+    href: "/guide/astro-calendar-2027",
   },
 ];
 
@@ -173,7 +173,7 @@ export default function Home() {
           <div className="flex items-center gap-3.5 mb-5 flex-wrap">
             <span className="text-[26px]" aria-hidden="true">🌠</span>
             <h2 className="text-[26px] font-black tracking-wide" style={{ color: "var(--navy)" }}>今シーズンの見頃</h2>
-            <span className="text-[13.5px] font-medium" style={{ color: "var(--muted2)" }}>この夏、空を見上げたくなる話題</span>
+            <span className="text-[13.5px] font-medium" style={{ color: "var(--muted2)" }}>この冬、空を見上げたくなる話題</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {SEASONAL_ITEMS.map((s) => (

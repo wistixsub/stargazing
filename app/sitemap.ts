@@ -9,7 +9,7 @@ const PRODUCT_LM = "2026-06-17"; // 商品詳細テンプレ最終更新（Produ
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { p: string; cf: "weekly" | "monthly"; pr: number; lm: string }[] = [
-    { p: "/", cf: "weekly", pr: 1, lm: "2026-07-09" },
+    { p: "/", cf: "weekly", pr: 1, lm: "2026-12-20" },
     { p: "/gear", cf: "weekly", pr: 0.9, lm: "2026-07-09" },
     { p: "/gear/lenses", cf: "monthly", pr: 0.8, lm: "2026-06-14" },
     { p: "/gear/star-trackers", cf: "monthly", pr: 0.8, lm: "2026-06-14" },
@@ -26,10 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { p: "/tools/500-rule", cf: "monthly", pr: 0.9, lm: "2026-06-09" },
     { p: "/tools/moon-calendar", cf: "monthly", pr: 0.9, lm: "2026-06-09" },
     { p: "/glossary", cf: "monthly", pr: 0.7, lm: "2026-06-11" },
-    { p: "/guide", cf: "weekly", pr: 0.7, lm: "2026-06-16" },
+    { p: "/guide", cf: "weekly", pr: 0.7, lm: "2026-12-20" },
     { p: "/about", cf: "monthly", pr: 0.4, lm: "2026-06-11" },
     { p: "/contact", cf: "monthly", pr: 0.3, lm: "2026-06-11" },
     { p: "/privacy", cf: "monthly", pr: 0.3, lm: "2026-06-10" },
+    { p: "/guide/astro-calendar-2027", cf: "weekly", pr: 0.9, lm: "2026-12-20" },
+    { p: "/guide/quadrantids-2027", cf: "weekly", pr: 0.9, lm: "2026-12-20" },
     { p: "/guide/beginner", cf: "weekly", pr: 0.9, lm: "2026-06-11" },
     { p: "/guide/camp-stargazing", cf: "monthly", pr: 0.8, lm: "2026-06-11" },
     { p: "/guide/tonight-sky", cf: "monthly", pr: 0.8, lm: "2026-06-09" },

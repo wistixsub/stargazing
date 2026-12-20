@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 const GUIDES: { e: IconName; t: string; g: string; href?: string }[] = [
+  { e: "planet", t: "天体イベントカレンダー2027（流星群・惑星・満月の総まとめ）", g: "観る", href: "/guide/astro-calendar-2027" },
+  { e: "constellation", t: "しぶんぎ座流星群2027の見頃と観察・撮影ガイド", g: "観る", href: "/guide/quadrantids-2027" },
   { e: "camera", t: "星空撮影の始め方【初心者完全ガイド】", g: "撮る", href: "/guide/beginner" },
   { e: "sliders", t: "星空撮影の設定 完全ガイド（ISO・絞り・SS）", g: "撮る", href: "/guide/settings" },
   { e: "milkyway", t: "天の川が見える時期と方角", g: "撮る", href: "/guide/milkyway-season" },
