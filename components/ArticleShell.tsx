@@ -8,13 +8,22 @@ type Props = {
   title: string;
   lead: string;
   datePublished?: string; // YYYY-MM-DD
+  dateModified?: string;  // YYYY-MM-DD（リライト時に更新。未指定なら datePublished を使う）
   related?: RelatedLink[];
   children: React.ReactNode;
 };
 
-/** 記事共通シェル：パンくず・h1・リード・本文・関連リンク・Article/Breadcrumb JSON-LD。 */
-export default function ArticleShell({ slug, title, lead, datePublished, related, children }: Props) {
+/** "YYYY-MM-DD" → "YYYY年M月D日"（形式が違えばそのまま返す） */
+function formatJaDate(iso: string): string {
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return iso;
+  return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
+}
+
+/** 記事共通シェル：パンくず・h1・リード・公開/更新日・本文・関連リンク・Article/Breadcrumb JSON-LD。 */
+export default function ArticleShell({ slug, title, lead, datePublished, dateModified, related, children }: Props) {
   const url = `${SITE_URL}/${slug}`;
+  const modified = dateModified ?? datePublished;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -24,6 +33,7 @@ export default function ArticleShell({ slug, title, lead, datePublished, related
         description: lead,
         inLanguage: "ja",
         ...(datePublished ? { datePublished } : {}),
+        ...(modified ? { dateModified: modified } : {}),
         mainEntityOfPage: url,
         publisher: { "@type": "Organization", name: SITE_NAME },
       },
@@ -47,6 +57,17 @@ export default function ArticleShell({ slug, title, lead, datePublished, related
       </nav>
 
       <h1 className="mt-3 text-2xl sm:text-3xl font-bold leading-tight">{title}</h1>
+      {datePublished && (
+        <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
+          <time dateTime={datePublished}>公開: {formatJaDate(datePublished)}</time>
+          {dateModified && dateModified !== datePublished && (
+            <>
+              <span className="mx-2" aria-hidden="true">·</span>
+              <time dateTime={dateModified}>更新: {formatJaDate(dateModified)}</time>
+            </>
+          )}
+        </p>
+      )}
       <p className="mt-3 leading-relaxed" style={{ color: "var(--muted)" }}>{lead}</p>
 
       <div className="mt-8 space-y-6 leading-relaxed">{children}</div>

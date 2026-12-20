@@ -8,7 +8,6 @@ import Calc500Mini from "@/components/Calc500Mini";
 import MoonWeekStrip from "@/components/MoonWeekStrip";
 import { LineIcon } from "@/components/icons";
 import icCamera from "@/public/img/ic-camera.png";
-import icBookmark from "@/public/img/ic-bookmark.png";
 import icBeginner from "@/public/img/ic-beginner.png";
 import icStart from "@/public/img/ic-start.png";
 import icGear from "@/public/img/ic-gear.png";
@@ -102,22 +101,26 @@ export default function Home() {
             <p className="text-lg md:text-[19px] font-medium max-w-[600px] leading-[1.85] mb-7" style={{ color: "#2c3e58", textShadow: "0 1px 2px rgba(255,255,255,.5)" }}>
               星を「撮る・観る」ための機材の選び方・使い方と、読者の作例が集まる場所。
             </p>
-            <div
-              className="inline-flex items-center gap-3 px-5 py-2 rounded-full text-sm font-semibold mb-8"
-              style={{
-                background: "rgba(255,255,255,.78)",
-                border: "1px solid rgba(255,255,255,.9)",
-                boxShadow: "0 4px 14px rgba(40,70,120,.12)",
-                color: "#284268",
-                backdropFilter: "blur(4px)",
-              }}
-            >
-              <Image src={icBookmark} alt="" className="w-4 h-5 object-contain" />
-              機材ガイド
-              <span className="w-px h-4" style={{ background: "#c5cfdd" }} />
-              撮影作例
-            </div>
-            <div>
+            {SEASONAL_ITEMS.length > 0 && (
+              <Link
+                href={SEASONAL_ITEMS[0].href}
+                className="inline-flex items-center gap-3 px-5 py-2 rounded-full text-sm font-semibold mb-8 transition hover:-translate-y-0.5"
+                style={{
+                  background: "rgba(255,255,255,.78)",
+                  border: "1px solid rgba(255,255,255,.9)",
+                  boxShadow: "0 4px 14px rgba(40,70,120,.12)",
+                  color: "#284268",
+                  backdropFilter: "blur(4px)",
+                }}
+              >
+                <span aria-hidden="true">🌠</span>
+                次の見頃
+                <span className="w-px h-4" style={{ background: "#c5cfdd" }} />
+                {SEASONAL_ITEMS[0].date}・{SEASONAL_ITEMS[0].title}
+                <span className="opacity-80">→</span>
+              </Link>
+            )}
+            <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/gear"
                 className="inline-flex items-center gap-4 text-white font-bold text-lg md:text-[23px] px-8 md:px-10 py-4 md:py-5 rounded-full transition hover:-translate-y-0.5"
@@ -130,6 +133,20 @@ export default function Home() {
                 <Image src={icCamera} alt="" className="w-8 h-[26px] object-contain brightness-0 invert" />
                 星空撮影ギアを見る
                 <span className="text-xl opacity-90">›</span>
+              </Link>
+              <Link
+                href="/guide/astro-calendar-2027"
+                className="inline-flex items-center gap-3 font-bold text-base md:text-lg px-7 md:px-8 py-3.5 md:py-4 rounded-full transition hover:-translate-y-0.5"
+                style={{
+                  background: "rgba(255,255,255,.82)",
+                  border: "1px solid rgba(255,255,255,.95)",
+                  boxShadow: "0 8px 20px rgba(40,70,120,.18)",
+                  color: "#1d3a63",
+                  backdropFilter: "blur(4px)",
+                }}
+              >
+                2027年の見どころ
+                <span className="text-lg opacity-80">›</span>
               </Link>
             </div>
           </div>
